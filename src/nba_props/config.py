@@ -38,7 +38,7 @@ REDUNDANT_COLUMNS = ["rolling_avg_pts_10"]
 IDENTIFIER_COLUMNS = ["PLAYER_NAME", "Player_ID", "Game_ID", "GAME_DATE", "MATCHUP"]
 
 FEATURE_COLUMNS = [
-    "Player_ID",
+    "player_scoring_encoded",
     "rest",
     "rolling_avg_pts_5",
     "rolling_std_pts",

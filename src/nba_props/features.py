@@ -12,6 +12,7 @@ the NBA API.
 import pandas as pd
 
 from nba_props.config import LEAKAGE_COLUMNS, REDUNDANT_COLUMNS, TARGET
+from nba_props.embeddings import add_player_target_encoding
 
 
 def add_season_avg_pts(df: pd.DataFrame) -> pd.DataFrame:
@@ -65,6 +66,7 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
     """
     df = add_season_avg_pts(df)
     df = add_rolling_std_pts(df)
+    df = add_player_target_encoding(df)
     df = drop_unusable_columns(df)
     df = df.dropna().reset_index(drop=True)
     return df

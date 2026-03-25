@@ -45,7 +45,7 @@ def build_feature_row(df: pd.DataFrame, player_name: str, opponent_abbr: str, re
     opp = opponent_context(df, opponent_abbr)
 
     features = {
-        "Player_ID": player_row["Player_ID"],
+        "player_scoring_encoded": player_row["player_scoring_encoded"],
         "rest": rest_days,
         "rolling_avg_pts_5": player_row["rolling_avg_pts_5"],
         "rolling_std_pts": player_row["rolling_std_pts"],
