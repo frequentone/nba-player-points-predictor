@@ -14,6 +14,7 @@ REPORTS_DIR = ROOT_DIR / "reports"
 
 RAW_DATA_PATH = DATA_DIR / "main_data.csv"
 MODEL_PATH = MODELS_DIR / "xgb_points_model.joblib"
+QUANTILE_MODEL_PATH = MODELS_DIR / "xgb_quantile_model.joblib"
 FEATURE_IMPORTANCE_PLOT = REPORTS_DIR / "feature_importance.png"
 METRICS_PATH = REPORTS_DIR / "metrics.json"
 

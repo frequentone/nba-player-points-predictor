@@ -14,9 +14,9 @@ import argparse
 import joblib
 import pandas as pd
 
-from nba_props.config import FEATURE_COLUMNS, MODEL_PATH
+from nba_props.config import FEATURE_COLUMNS, MODEL_PATH, QUANTILE_MODEL_PATH
 from nba_props.dataset import load_engineered_data
-from nba_props.model import prediction_interval
+from nba_props.quantile_model import predict_quantiles
 
 
 def _opponent_abbreviation(matchup: str) -> str:
@@ -61,17 +61,20 @@ def build_feature_row(df: pd.DataFrame, player_name: str, opponent_abbr: str, re
 def predict_points(player_name: str, opponent_abbr: str, rest_days: int, is_home: bool) -> dict:
     df = load_engineered_data()
     model = joblib.load(MODEL_PATH)
+    quantile_model = joblib.load(QUANTILE_MODEL_PATH)
 
     X = build_feature_row(df, player_name, opponent_abbr, rest_days, is_home)
     point_estimate = float(model.predict(X)[0])
 
-    # +/- the model's held-out MAE -- see nba_props.evaluate / reports/metrics.json
-    low, high = prediction_interval(point_estimate, mae=3.92)
+    # Learned per-prediction interval (10th/90th percentile) instead of a
+    # constant +/- MAE band -- see nba_props.quantile_model.
+    quantiles = predict_quantiles(quantile_model, X)
+    low, high = float(quantiles["p10"].iloc[0]), float(quantiles["p90"].iloc[0])
     return {
         "player": player_name,
         "opponent": opponent_abbr.upper(),
         "predicted_points": round(point_estimate, 1),
-        "range_low": round(low, 1),
+        "range_low": round(max(0.0, low), 1),
         "range_high": round(high, 1),
     }
 
@@ -88,7 +91,7 @@ def main():
     print(
         f"{result['player']} vs {result['opponent']}: "
         f"{result['predicted_points']} points "
-        f"(likely range {result['range_low']}-{result['range_high']})"
+        f"(80% interval: {result['range_low']}-{result['range_high']})"
     )
 
 
