@@ -19,7 +19,10 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
-          pip install -e .
+          pip install -e . ruff
+
+      - name: Lint
+        run: ruff check .
 
       - name: Run tests
         run: pytest -q

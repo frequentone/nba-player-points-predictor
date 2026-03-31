@@ -29,7 +29,10 @@ if st.button("Predict"):
     try:
         result = predict_points(player, opponent, rest_days, is_home)
         st.metric("Predicted points", result["predicted_points"])
-        st.write(f"80% interval (learned quantile regression): **{result['range_low']} - {result['range_high']}** points")
+        st.write(
+            f"80% interval (learned quantile regression): "
+            f"**{result['range_low']} - {result['range_high']}** points"
+        )
     except (FileNotFoundError, ValueError) as exc:
         st.error(str(exc))
         st.info("Run `python -m nba_props.train` first to produce the model artifact.")

@@ -1,6 +1,5 @@
 """Baseline models and the XGBoost regressor used for the real predictions."""
 
-import numpy as np
 import pandas as pd
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error

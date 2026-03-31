@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from nba_props.config import FEATURE_COLUMNS, FEATURE_IMPORTANCE_PLOT, METRICS_PATH, REPORTS_DIR
+from nba_props.config import FEATURE_COLUMNS, FEATURE_IMPORTANCE_PLOT, METRICS_PATH
 from nba_props.model import evaluate_mae, rolling_avg_baseline_mae
 
 
